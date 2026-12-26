@@ -92,9 +92,16 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
     },
   });
 
-  await app.register(swaggerUi, {
-    routePrefix: '/docs',
-  });
+  
+await app.register(swaggerUi, {
+  routePrefix: '/docs',
+  uiConfig: {
+    url: '/docs/json',
+    docExpansion: 'list',
+    deepLinking: true,
+  },
+});
+
 
   // Append per-user rate limiter right after route-level auth hook so req.actor is populated.
   const useRateLimit = deps.enableRateLimit ?? !isTest;
