@@ -93,14 +93,22 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
   });
 
   
+
 await app.register(swaggerUi, {
   routePrefix: '/docs',
   uiConfig: {
-    url: '/docs/json',
+    urls: [
+      {
+        url: '/docs/json',
+        name: 'Tomato Live API',
+      },
+    ],
+    'urls.primaryName': 'Tomato Live API',
     docExpansion: 'list',
     deepLinking: true,
   },
 });
+
 
 
   // Append per-user rate limiter right after route-level auth hook so req.actor is populated.
