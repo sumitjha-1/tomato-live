@@ -103,11 +103,11 @@ await app.register(swaggerUi, {
         name: 'Tomato Live API',
       },
     ],
-    'urls.primaryName': 'Tomato Live API',
     docExpansion: 'list',
     deepLinking: true,
   },
 });
+
 
 
 
